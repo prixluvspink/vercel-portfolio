@@ -46,7 +46,19 @@ const education = [
   { period: "Jun 2011 – Apr 2017", school: "Nemesio I. Yabut Elementary School", level: "Elementary", detail: "", current: false },
 ];
 
-/* ── SVG icon components ── */
+/* ── Mobile hook ── */
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+  return isMobile;
+}
+
+/* ── SVG Icons ── */
 function IconPalette({ size = 20, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -58,16 +70,13 @@ function IconPalette({ size = 20, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconCode({ size = 20, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <polyline points="16 18 22 12 16 6"/>
-      <polyline points="8 6 2 12 8 18"/>
+      <polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/>
     </svg>
   );
 }
-
 function IconTool({ size = 20, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -75,7 +84,6 @@ function IconTool({ size = 20, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconDatabase({ size = 20, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -85,7 +93,6 @@ function IconDatabase({ size = 20, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconBlender({ size = 24, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -93,7 +100,6 @@ function IconBlender({ size = 24, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconVSCode({ size = 24, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -101,7 +107,6 @@ function IconVSCode({ size = 24, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconAndroid({ size = 24, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -109,7 +114,6 @@ function IconAndroid({ size = 24, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconMySQL({ size = 24, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -117,7 +121,6 @@ function IconMySQL({ size = 24, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconPython({ size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24">
@@ -126,7 +129,6 @@ function IconPython({ size = 24 }) {
     </svg>
   );
 }
-
 function IconCSharp({ size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24">
@@ -134,7 +136,6 @@ function IconCSharp({ size = 24 }) {
     </svg>
   );
 }
-
 function IconJava({ size = 24 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24">
@@ -142,7 +143,6 @@ function IconJava({ size = 24 }) {
     </svg>
   );
 }
-
 function IconPixilart({ size = 24, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.8">
@@ -158,7 +158,6 @@ function IconPixilart({ size = 24, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconGitHub({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -166,7 +165,6 @@ function IconGitHub({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconFacebook({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill={color}>
@@ -174,7 +172,6 @@ function IconFacebook({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconInstagram({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -184,7 +181,6 @@ function IconInstagram({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconMapPin({ size = 14, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -193,7 +189,6 @@ function IconMapPin({ size = 14, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconDownload({ size = 14, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -203,7 +198,6 @@ function IconDownload({ size = 14, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconArrowRight({ size = 14, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -212,23 +206,17 @@ function IconArrowRight({ size = 14, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconSun({ size = 16, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
       <circle cx="12" cy="12" r="5"/>
-      <line x1="12" y1="1" x2="12" y2="3"/>
-      <line x1="12" y1="21" x2="12" y2="23"/>
-      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-      <line x1="1" y1="12" x2="3" y2="12"/>
-      <line x1="21" y1="12" x2="23" y2="12"/>
-      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+      <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+      <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
     </svg>
   );
 }
-
 function IconMoon({ size = 16, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -236,7 +224,6 @@ function IconMoon({ size = 16, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconMail({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -245,7 +232,6 @@ function IconMail({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconPhone({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -253,7 +239,6 @@ function IconPhone({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconCheck({ size = 14, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
@@ -261,7 +246,6 @@ function IconCheck({ size = 14, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconChevronDown({ size = 18, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -269,7 +253,6 @@ function IconChevronDown({ size = 18, color = "currentColor" }) {
     </svg>
   );
 }
-
 function IconExternalLink({ size = 12, color = "currentColor" }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -279,27 +262,37 @@ function IconExternalLink({ size = 12, color = "currentColor" }) {
     </svg>
   );
 }
+/* Hamburger icon */
+function IconMenu({ size = 20, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round">
+      <line x1="3" y1="6" x2="21" y2="6"/>
+      <line x1="3" y1="12" x2="21" y2="12"/>
+      <line x1="3" y1="18" x2="21" y2="18"/>
+    </svg>
+  );
+}
+function IconX({ size = 20, color = "currentColor" }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round">
+      <line x1="18" y1="6" x2="6" y2="18"/>
+      <line x1="6" y1="6" x2="18" y2="18"/>
+    </svg>
+  );
+}
 
 const techStack = [
   {
-    id: "assets",
-    label: "Asset Creation",
-    Icon: IconPalette,
-    color: "#FF2D78",
-    bg: "rgba(255,45,120,0.08)",
-    border: "rgba(255,45,120,0.28)",
+    id: "assets", label: "Asset Creation", Icon: IconPalette,
+    color: "#FF2D78", bg: "rgba(255,45,120,0.08)", border: "rgba(255,45,120,0.28)",
     items: [
       { name: "Pixilart", sub: "2D Pixel Art", Icon: IconPixilart },
       { name: "Blender", sub: "3D Modeling", Icon: IconBlender },
     ],
   },
   {
-    id: "languages",
-    label: "Languages",
-    Icon: IconCode,
-    color: "#b44fff",
-    bg: "rgba(180,79,255,0.08)",
-    border: "rgba(180,79,255,0.28)",
+    id: "languages", label: "Languages", Icon: IconCode,
+    color: "#b44fff", bg: "rgba(180,79,255,0.08)", border: "rgba(180,79,255,0.28)",
     items: [
       { name: "Python", sub: "Game Development", Icon: IconPython },
       { name: "C#", sub: "Game Development", Icon: IconCSharp },
@@ -307,12 +300,8 @@ const techStack = [
     ],
   },
   {
-    id: "tools",
-    label: "Tools",
-    Icon: IconTool,
-    color: "#2d9fff",
-    bg: "rgba(45,159,255,0.08)",
-    border: "rgba(45,159,255,0.28)",
+    id: "tools", label: "Tools", Icon: IconTool,
+    color: "#2d9fff", bg: "rgba(45,159,255,0.08)", border: "rgba(45,159,255,0.28)",
     items: [
       { name: "VS Code", sub: "Code Editor", Icon: IconVSCode },
       { name: "Android Studio", sub: "Mobile Dev", Icon: IconAndroid },
@@ -320,82 +309,121 @@ const techStack = [
     ],
   },
   {
-    id: "database",
-    label: "Database",
-    Icon: IconDatabase,
-    color: "#1dcc70",
-    bg: "rgba(29,204,112,0.08)",
-    border: "rgba(29,204,112,0.28)",
-    items: [
-      { name: "MySQL", sub: "Relational Database", Icon: IconMySQL },
-    ],
+    id: "database", label: "Database", Icon: IconDatabase,
+    color: "#1dcc70", bg: "rgba(29,204,112,0.08)", border: "rgba(29,204,112,0.28)",
+    items: [{ name: "MySQL", sub: "Relational Database", Icon: IconMySQL }],
   },
 ];
 
-/* ── Shared label ── */
+/* ── Section Label ── */
 function SectionLabel({ label }: { label: string }) {
   return (
-    <p style={{
-      color: COLORS.pink, fontFamily: "'DM Mono', monospace",
-      fontSize: 11, letterSpacing: 3, textTransform: "uppercase", margin: "0 0 4px",
-    }}>
+    <p style={{ color: COLORS.pink, fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: 3, textTransform: "uppercase", margin: "0 0 4px" }}>
       — {label}
     </p>
   );
 }
 
 /* ── Nav ── */
-function Nav({
-  active,
-  setActive,
-  dark,
-  setDark,
-}: {
-  active: string;
-  setActive: (v: string) => void;
-  dark: boolean;
-  setDark: (v: boolean) => void;
+function Nav({ active, setActive, dark, setDark }: {
+  active: string; setActive: (v: string) => void; dark: boolean; setDark: (v: boolean) => void;
 }) {
+  const isMobile = useIsMobile();
+  const [menuOpen, setMenuOpen] = useState(false);
   const links = ["Home", "About", "Education", "Projects", "Contact"];
+
+  const scrollTo = (l: string) => {
+    setActive(l);
+    setMenuOpen(false);
+    document.getElementById(l.toLowerCase())?.scrollIntoView({ behavior: "smooth" });
+  };
+
   return (
-    <nav style={{
-      position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
-      background: dark ? "rgba(8,0,14,0.93)" : "rgba(255,255,255,0.93)",
-      backdropFilter: "blur(16px)",
-      borderBottom: `1px solid ${dark ? "rgba(255,45,120,0.18)" : "rgba(255,45,120,0.2)"}`,
-      display: "flex", alignItems: "center", justifyContent: "space-between",
-      padding: "0 2rem", height: 60, transition: "background 0.3s",
-    }}>
-      <span style={{ fontFamily: "'DM Mono', monospace", fontWeight: 600, fontSize: 13, color: dark ? "#bbb" : "#555", letterSpacing: 1 }}>
-        Online <span style={{ color: COLORS.pink }}>Portfolio</span>
-      </span>
-      <div style={{ display: "flex", gap: 2, alignItems: "center" }}>
-        {links.map(l => (
-          <button key={l}
-            onClick={() => { setActive(l); document.getElementById(l.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); }}
-            style={{
-              background: active === l ? COLORS.pinkGlow : "transparent",
-              border: active === l ? `1px solid ${COLORS.pink}` : "1px solid transparent",
-              borderRadius: 6, padding: "5px 13px", cursor: "pointer",
-              color: active === l ? COLORS.pink : (dark ? "#bbb" : "#555"),
-              fontFamily: "'DM Mono', monospace", fontSize: 12, fontWeight: 500,
-              transition: "all 0.2s", letterSpacing: 0.5,
-            }}
-            onMouseEnter={e => { if (active !== l) { e.currentTarget.style.color = COLORS.pink; } }}
-            onMouseLeave={e => { if (active !== l) { e.currentTarget.style.color = dark ? "#bbb" : "#555"; } }}
-          >{l}</button>
-        ))}
-        <button onClick={() => setDark(!dark)} style={{
-          marginLeft: 6, background: "transparent",
-          border: `1px solid ${dark ? "rgba(255,45,120,0.3)" : "rgba(0,0,0,0.15)"}`,
-          borderRadius: 6, padding: "6px 10px", cursor: "pointer",
-          color: dark ? "#fff" : "#111", display: "flex", alignItems: "center",
-          transition: "all 0.2s",
+    <>
+      <nav style={{
+        position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
+        background: dark ? "rgba(8,0,14,0.95)" : "rgba(255,255,255,0.95)",
+        backdropFilter: "blur(16px)",
+        borderBottom: `1px solid ${dark ? "rgba(255,45,120,0.18)" : "rgba(255,45,120,0.2)"}`,
+        display: "flex", alignItems: "center", justifyContent: "space-between",
+        padding: isMobile ? "0 1.2rem" : "0 2rem",
+        height: 60, transition: "background 0.3s",
+      }}>
+        <span style={{ fontFamily: "'DM Mono', monospace", fontWeight: 600, fontSize: 13, color: dark ? "#bbb" : "#555", letterSpacing: 1 }}>
+          Online <span style={{ color: COLORS.pink }}>Portfolio</span>
+        </span>
+
+        {isMobile ? (
+          /* Mobile: theme toggle + hamburger */
+          <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+            <button onClick={() => setDark(!dark)} style={{
+              background: "transparent",
+              border: `1px solid ${dark ? "rgba(255,45,120,0.3)" : "rgba(0,0,0,0.15)"}`,
+              borderRadius: 6, padding: "6px 10px", cursor: "pointer",
+              color: dark ? "#fff" : "#111", display: "flex", alignItems: "center",
+            }}>
+              {dark ? <IconSun size={15} color="#fff" /> : <IconMoon size={15} color="#111" />}
+            </button>
+            <button onClick={() => setMenuOpen(!menuOpen)} style={{
+              background: menuOpen ? COLORS.pinkGlow : "transparent",
+              border: `1px solid ${menuOpen ? COLORS.pink : (dark ? "rgba(255,45,120,0.3)" : "rgba(0,0,0,0.15)")}`,
+              borderRadius: 6, padding: "6px 10px", cursor: "pointer",
+              color: dark ? "#fff" : "#111", display: "flex", alignItems: "center",
+            }}>
+              {menuOpen ? <IconX size={18} color={COLORS.pink} /> : <IconMenu size={18} color={dark ? "#fff" : "#111"} />}
+            </button>
+          </div>
+        ) : (
+          /* Desktop: full nav links */
+          <div style={{ display: "flex", gap: 2, alignItems: "center" }}>
+            {links.map(l => (
+              <button key={l} onClick={() => scrollTo(l)} style={{
+                background: active === l ? COLORS.pinkGlow : "transparent",
+                border: active === l ? `1px solid ${COLORS.pink}` : "1px solid transparent",
+                borderRadius: 6, padding: "5px 13px", cursor: "pointer",
+                color: active === l ? COLORS.pink : (dark ? "#bbb" : "#555"),
+                fontFamily: "'DM Mono', monospace", fontSize: 12, fontWeight: 500,
+                transition: "all 0.2s", letterSpacing: 0.5,
+              }}
+                onMouseEnter={e => { if (active !== l) e.currentTarget.style.color = COLORS.pink; }}
+                onMouseLeave={e => { if (active !== l) e.currentTarget.style.color = dark ? "#bbb" : "#555"; }}
+              >{l}</button>
+            ))}
+            <button onClick={() => setDark(!dark)} style={{
+              marginLeft: 6, background: "transparent",
+              border: `1px solid ${dark ? "rgba(255,45,120,0.3)" : "rgba(0,0,0,0.15)"}`,
+              borderRadius: 6, padding: "6px 10px", cursor: "pointer",
+              color: dark ? "#fff" : "#111", display: "flex", alignItems: "center", transition: "all 0.2s",
+            }}>
+              {dark ? <IconSun size={15} color="#fff" /> : <IconMoon size={15} color="#111" />}
+            </button>
+          </div>
+        )}
+      </nav>
+
+      {/* Mobile dropdown menu */}
+      {isMobile && menuOpen && (
+        <div style={{
+          position: "fixed", top: 60, left: 0, right: 0, zIndex: 99,
+          background: dark ? "rgba(8,0,14,0.98)" : "rgba(255,255,255,0.98)",
+          backdropFilter: "blur(16px)",
+          borderBottom: `1px solid ${dark ? "rgba(255,45,120,0.18)" : "rgba(255,45,120,0.2)"}`,
+          padding: "12px 1.2rem 16px",
+          display: "flex", flexDirection: "column", gap: 4,
         }}>
-          {dark ? <IconSun size={15} color="#fff" /> : <IconMoon size={15} color="#111" />}
-        </button>
-      </div>
-    </nav>
+          {links.map(l => (
+            <button key={l} onClick={() => scrollTo(l)} style={{
+              background: active === l ? COLORS.pinkGlow : "transparent",
+              border: active === l ? `1px solid ${COLORS.pink}` : `1px solid transparent`,
+              borderRadius: 8, padding: "12px 16px", cursor: "pointer", textAlign: "left",
+              color: active === l ? COLORS.pink : (dark ? "#ccc" : "#444"),
+              fontFamily: "'DM Mono', monospace", fontSize: 14, fontWeight: 500,
+              transition: "all 0.2s", letterSpacing: 0.5,
+            }}>{l}</button>
+          ))}
+        </div>
+      )}
+    </>
   );
 }
 
@@ -420,15 +448,16 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
 
 /* ── Home ── */
 function Home({ dark }: { dark: boolean }) {
-  // ✅ FIX: use object destructure with threshold option
   const { ref, inView: vis } = useInView({ threshold: 0.05 });
+  const isMobile = useIsMobile();
   const [hovProj, setHovProj] = useState(false);
   const [hovCV, setHovCV] = useState(false);
 
   return (
     <section id="home" ref={ref} style={{
       minHeight: "100vh", display: "flex", flexDirection: "column",
-      alignItems: "center", justifyContent: "center", padding: "80px 2rem 60px",
+      alignItems: "center", justifyContent: "center",
+      padding: isMobile ? "100px 1.2rem 60px" : "80px 2rem 60px",
       position: "relative", overflow: "hidden",
     }}>
       <div style={{
@@ -440,16 +469,17 @@ function Home({ dark }: { dark: boolean }) {
       <div style={{
         opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(32px)",
         transition: "all 0.8s", display: "flex", flexDirection: "column", alignItems: "center",
+        width: "100%",
       }}>
         {/* Profile photo */}
         <div style={{
-          width: 112, height: 112, borderRadius: "50%", marginBottom: 26,
+          width: isMobile ? 96 : 112, height: isMobile ? 96 : 112,
+          borderRadius: "50%", marginBottom: 22,
           border: `3px solid ${COLORS.pink}`,
           boxShadow: `0 0 32px rgba(255,45,120,0.3)`,
           overflow: "hidden",
           background: dark ? "#1a0a2e" : "#f5e6f0",
-          display: "flex", alignItems: "center", justifyContent: "center",
-          flexShrink: 0,
+          display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0,
         }}>
           <img
             src="/images/profile.jpg"
@@ -463,38 +493,40 @@ function Home({ dark }: { dark: boolean }) {
           />
         </div>
 
-        <div style={{ textAlign: "center", maxWidth: 680 }}>
+        <div style={{ textAlign: "center", maxWidth: isMobile ? "100%" : 680, padding: isMobile ? "0 0.2rem" : 0 }}>
           <div style={{
-            display: "inline-block", fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: 3,
+            display: "inline-block", fontFamily: "'DM Mono', monospace",
+            fontSize: isMobile ? 9 : 11, letterSpacing: isMobile ? 1.5 : 3,
             color: COLORS.pink, background: COLORS.pinkGlow, border: `1px solid ${COLORS.pink}`,
-            borderRadius: 20, padding: "4px 14px", marginBottom: 22, textTransform: "uppercase",
+            borderRadius: 20, padding: isMobile ? "4px 10px" : "4px 14px",
+            marginBottom: 18, textTransform: "uppercase",
           }}>Available for Internship &amp; Collaboration</div>
 
           <h1 style={{
             fontFamily: "'Space Grotesk', sans-serif",
-            fontSize: "clamp(2.4rem, 6vw, 4rem)",
-            fontWeight: 700, lineHeight: 1.08, margin: "0 0 16px",
-            color: dark ? "#fff" : "#0a0012", letterSpacing: -1.5,
+            fontSize: isMobile ? "2rem" : "clamp(2.4rem, 6vw, 4rem)",
+            fontWeight: 700, lineHeight: 1.1, margin: "0 0 14px",
+            color: dark ? "#fff" : "#0a0012", letterSpacing: -1,
           }}>
             Dyanne Angelica<br />
             <span style={{ color: COLORS.pink }}>B. Tabuso</span>
           </h1>
 
           <p style={{
-            fontFamily: "'DM Mono', monospace", fontSize: "clamp(0.8rem, 2vw, 0.95rem)",
-            color: dark ? "#aaa" : "#666", marginBottom: 10, letterSpacing: 1,
+            fontFamily: "'DM Mono', monospace", fontSize: isMobile ? "0.78rem" : "clamp(0.8rem, 2vw, 0.95rem)",
+            color: dark ? "#aaa" : "#666", marginBottom: 8, letterSpacing: 1,
           }}>IT Student &amp; Aspiring Game Developer</p>
 
           <p style={{
-            fontFamily: "'DM Mono', monospace", fontSize: 12, color: dark ? "#666" : "#aaa",
-            letterSpacing: 1.5, marginBottom: 28,
+            fontFamily: "'DM Mono', monospace", fontSize: isMobile ? 11 : 12, color: dark ? "#666" : "#aaa",
+            letterSpacing: 1.5, marginBottom: 24,
             display: "flex", alignItems: "center", justifyContent: "center", gap: 6,
           }}>
             <IconMapPin size={13} color={COLORS.pink} />
             Taguig City, Philippines
           </p>
 
-          <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 34 }}>
+          <div style={{ display: "flex", gap: 10, justifyContent: "center", marginBottom: 28 }}>
             <SocialIcon href="https://www.facebook.com/dyanneangelica.tabuso.56" label="Facebook">
               <IconFacebook size={17} color="currentColor" />
             </SocialIcon>
@@ -506,7 +538,15 @@ function Home({ dark }: { dark: boolean }) {
             </SocialIcon>
           </div>
 
-          <div style={{ display: "flex", gap: 14, justifyContent: "center" }}>
+          {/* Buttons: stack on mobile */}
+          <div style={{
+            display: "flex",
+            flexDirection: isMobile ? "column" : "row",
+            gap: isMobile ? 10 : 14,
+            justifyContent: "center",
+            alignItems: "center",
+            width: "100%",
+          }}>
             <button
               onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
               onMouseEnter={() => setHovProj(true)}
@@ -514,9 +554,11 @@ function Home({ dark }: { dark: boolean }) {
               style={{
                 background: hovProj ? COLORS.pinkDark : COLORS.pink,
                 color: "#fff", border: "none", borderRadius: 8,
-                padding: "11px 26px", fontFamily: "'DM Mono', monospace", fontSize: 13,
+                padding: "12px 26px",
+                width: isMobile ? "100%" : "auto",
+                fontFamily: "'DM Mono', monospace", fontSize: 13,
                 cursor: "pointer", fontWeight: 600, letterSpacing: 0.5, transition: "all 0.2s",
-                display: "flex", alignItems: "center", gap: 8,
+                display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               }}>
               View Projects
               <IconArrowRight size={14} color="#fff" />
@@ -529,10 +571,13 @@ function Home({ dark }: { dark: boolean }) {
                 background: "transparent",
                 color: hovCV ? COLORS.pink : (dark ? "#fff" : "#111"),
                 border: `1px solid ${hovCV ? COLORS.pink : (dark ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.2)")}`,
-                borderRadius: 8, padding: "11px 26px", fontFamily: "'DM Mono', monospace",
+                borderRadius: 8, padding: "12px 26px",
+                width: isMobile ? "100%" : "auto",
+                fontFamily: "'DM Mono', monospace",
                 fontSize: 13, cursor: "pointer", fontWeight: 500, letterSpacing: 0.5,
                 transition: "all 0.2s", textDecoration: "none",
-                display: "inline-flex", alignItems: "center", gap: 8,
+                display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 8,
+                boxSizing: "border-box" as const,
               }}>
               <IconDownload size={14} color={hovCV ? COLORS.pink : (dark ? "#fff" : "#111")} />
               Download CV
@@ -551,8 +596,7 @@ function TechCard({ stack, dark }: { stack: any; dark: boolean }) {
   const { Icon } = stack;
   return (
     <div
-      onMouseEnter={() => setHov(true)}
-      onMouseLeave={() => setHov(false)}
+      onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
       onClick={() => setExpanded(!expanded)}
       style={{
         background: expanded ? stack.bg : (dark ? "rgba(255,255,255,0.03)" : "rgba(0,0,0,0.02)"),
@@ -576,11 +620,10 @@ function TechCard({ stack, dark }: { stack: any; dark: boolean }) {
             <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: stack.color, margin: 0, letterSpacing: 1 }}>{stack.items.length} item{stack.items.length > 1 ? "s" : ""}</p>
           </div>
         </div>
-        <div style={{ color: stack.color, transition: "transform 0.25s", transform: expanded ? "rotate(180deg)" : "none" }}>
+        <div style={{ transition: "transform 0.25s", transform: expanded ? "rotate(180deg)" : "none" }}>
           <IconChevronDown size={18} color={stack.color} />
         </div>
       </div>
-
       {expanded && (
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           {stack.items.map((item: any) => {
@@ -610,34 +653,35 @@ function TechCard({ stack, dark }: { stack: any; dark: boolean }) {
 
 /* ── About ── */
 function About({ dark }: { dark: boolean }) {
-  // ✅ FIX: use object destructure — no cast, no array destructure
   const { ref, inView: vis } = useInView({ threshold: 0.1 });
+  const isMobile = useIsMobile();
   return (
-    <section id="about" style={{ padding: "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
+    <section id="about" style={{ padding: isMobile ? "60px 1.2rem" : "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
       <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(24px)", transition: "all 0.7s" }}>
         <SectionLabel label="About Me" />
-        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 28px", letterSpacing: -0.5 }}>Who I Am</h2>
+        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 24px", letterSpacing: -0.5 }}>Who I Am</h2>
 
         <div style={{
           background: dark ? "rgba(255,45,120,0.04)" : "rgba(255,45,120,0.03)",
           border: `1px solid ${dark ? "rgba(255,45,120,0.15)" : "rgba(255,45,120,0.12)"}`,
-          borderRadius: 14, padding: "28px 32px", marginBottom: 52,
+          borderRadius: 14, padding: isMobile ? "20px 18px" : "28px 32px", marginBottom: 44,
         }}>
-          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: 14.5, fontFamily: "'DM Sans', sans-serif", margin: "0 0 18px" }}>
+          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: isMobile ? 14 : 14.5, fontFamily: "'DM Sans', sans-serif", margin: "0 0 16px" }}>
             I am a third-year college student studying for a <strong style={{ color: COLORS.pink }}>Bachelor of Science in Information Technology (BSIT)</strong>. My main goal is to become a <strong style={{ color: dark ? "#fff" : "#111" }}>game developer</strong>. During my time in college, I have learned how to make simple games using <strong style={{ color: COLORS.pink }}>Python</strong> and <strong style={{ color: COLORS.pink }}>C#</strong>, using Visual Studio Code as my editor. I want to be clear — I am still a beginner at making games with these tools. I am not an expert yet, but I understand how to use them to make basic games work.
           </p>
-          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: 14.5, fontFamily: "'DM Sans', sans-serif", margin: "0 0 18px" }}>
+          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: isMobile ? 14 : 14.5, fontFamily: "'DM Sans', sans-serif", margin: "0 0 16px" }}>
             In my college classes, I also learned a third language called <strong style={{ color: dark ? "#ddd" : "#333" }}>Java</strong>. Knowing Java helps me understand how different kinds of computer software work. However, out of all the languages I know, I like Python and C# the best. In my experience, Java is very hard to use because it is too big and has too many parts, which makes it difficult for my goals.
           </p>
-          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: 14.5, fontFamily: "'DM Sans', sans-serif", margin: 0 }}>
+          <p style={{ color: dark ? "#c8c8c8" : "#444", lineHeight: 1.9, fontSize: isMobile ? 14 : 14.5, fontFamily: "'DM Sans', sans-serif", margin: 0 }}>
             Right now, I want to be completely honest: I am not an expert in any language or game tool yet. I am still at the very beginning of my journey. But even though I am a beginner, I have a <strong style={{ color: COLORS.pink }}>very strong desire to learn</strong>. I am excited to find out more about how to create games from start to finish, and I am ready to work hard and practice as much as I can — moving from a basic level to an advanced level in game development.
           </p>
         </div>
 
         <SectionLabel label="Technical Stack" />
         <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.3rem,3vw,1.8rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 6px", letterSpacing: -0.5 }}>Technical Stack</h2>
-        <p style={{ color: dark ? "#666" : "#bbb", fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: 1.5, marginBottom: 22, textTransform: "uppercase" }}>Click any card to expand</p>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(210px, 1fr))", gap: 14 }}>
+        <p style={{ color: dark ? "#666" : "#bbb", fontFamily: "'DM Mono', monospace", fontSize: 11, letterSpacing: 1.5, marginBottom: 18, textTransform: "uppercase" }}>Click any card to expand</p>
+        {/* On mobile: 1 column; tablet+: 2 columns; desktop: auto-fit */}
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit, minmax(210px, 1fr))", gap: 12 }}>
           {techStack.map(s => <TechCard key={s.id} stack={s} dark={dark} />)}
         </div>
       </div>
@@ -647,17 +691,17 @@ function About({ dark }: { dark: boolean }) {
 
 /* ── Education ── */
 function Education({ dark }: { dark: boolean }) {
-  // ✅ FIX: use object destructure
   const { ref, inView: vis } = useInView({ threshold: 0.1 });
+  const isMobile = useIsMobile();
   return (
-    <section id="education" style={{ padding: "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
+    <section id="education" style={{ padding: isMobile ? "60px 1.2rem" : "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
       <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(24px)", transition: "all 0.7s" }}>
         <SectionLabel label="Education" />
-        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 36px", letterSpacing: -0.5 }}>Academic Journey</h2>
+        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 32px", letterSpacing: -0.5 }}>Academic Journey</h2>
         <div style={{ position: "relative", paddingLeft: 30 }}>
           <div style={{ position: "absolute", left: 7, top: 14, bottom: 14, width: 1.5, background: `linear-gradient(to bottom, ${COLORS.pink}, transparent)` }} />
           {education.map((e, i) => (
-            <div key={i} style={{ position: "relative", marginBottom: i < education.length - 1 ? 26 : 0 }}>
+            <div key={i} style={{ position: "relative", marginBottom: i < education.length - 1 ? 22 : 0 }}>
               <div style={{
                 position: "absolute", left: -30 + 1, top: 8, width: 14, height: 14, borderRadius: "50%",
                 background: e.current ? COLORS.pink : (dark ? "#333" : "#ddd"),
@@ -667,11 +711,12 @@ function Education({ dark }: { dark: boolean }) {
               <div style={{
                 background: dark ? (e.current ? "rgba(255,45,120,0.07)" : "rgba(255,255,255,0.03)") : (e.current ? "rgba(255,45,120,0.05)" : "rgba(0,0,0,0.02)"),
                 border: `1px solid ${e.current ? (dark ? "rgba(255,45,120,0.3)" : "rgba(255,45,120,0.25)") : (dark ? "rgba(255,255,255,0.07)" : "rgba(0,0,0,0.08)")}`,
-                borderRadius: 10, padding: "14px 20px",
+                borderRadius: 10, padding: isMobile ? "12px 14px" : "14px 20px",
               }}>
-                <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 6 }}>
-                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 15, fontWeight: 600, color: dark ? "#fff" : "#111", margin: 0 }}>{e.school}</h3>
-                  <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                {/* On mobile stack school name and badge/date vertically */}
+                <div style={{ display: "flex", alignItems: isMobile ? "flex-start" : "center", justifyContent: "space-between", flexDirection: isMobile ? "column" : "row", gap: isMobile ? 6 : 0, flexWrap: "wrap" }}>
+                  <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: isMobile ? 13.5 : 15, fontWeight: 600, color: dark ? "#fff" : "#111", margin: 0 }}>{e.school}</h3>
+                  <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                     {e.current && (
                       <span style={{
                         background: COLORS.pinkGlow, color: COLORS.pink,
@@ -680,10 +725,10 @@ function Education({ dark }: { dark: boolean }) {
                         fontFamily: "'DM Mono', monospace", letterSpacing: 1,
                       }}>CURRENT</span>
                     )}
-                    <span style={{ color: dark ? "#888" : "#aaa", fontFamily: "'DM Mono', monospace", fontSize: 11 }}>{e.period}</span>
+                    <span style={{ color: dark ? "#888" : "#aaa", fontFamily: "'DM Mono', monospace", fontSize: isMobile ? 10 : 11 }}>{e.period}</span>
                   </div>
                 </div>
-                <p style={{ color: dark ? "#aaa" : "#777", fontFamily: "'DM Mono', monospace", fontSize: 11, margin: "4px 0 0", letterSpacing: 0.8 }}>
+                <p style={{ color: dark ? "#aaa" : "#777", fontFamily: "'DM Mono', monospace", fontSize: isMobile ? 10 : 11, margin: "4px 0 0", letterSpacing: 0.8 }}>
                   {e.level}{e.detail ? ` — ${e.detail}` : ""}
                 </p>
               </div>
@@ -709,25 +754,20 @@ function ProjectCard({ p, dark }: { p: any; dark: boolean }) {
         boxShadow: hov ? `0 16px 42px ${p.accent}28` : "none",
         background: dark ? "rgba(255,255,255,0.02)" : "#fff",
       }}>
-      <div style={{ height: 165, position: "relative", overflow: "hidden", background: p.fallbackBg }}>
+      <div style={{ height: 155, position: "relative", overflow: "hidden", background: p.fallbackBg }}>
         <img
-          src={p.bgImage}
-          alt={p.title}
+          src={p.bgImage} alt={p.title}
           style={{
             width: "100%", height: "100%", objectFit: "cover",
             opacity: hov ? 0.9 : 0.65,
             transition: "opacity 0.3s, transform 0.4s",
-            transform: hov ? "scale(1.06)" : "scale(1)",
-            display: "block",
+            transform: hov ? "scale(1.06)" : "scale(1)", display: "block",
           }}
           onError={e => { e.currentTarget.style.display = "none"; }}
         />
+        <div style={{ position: "absolute", inset: 0, background: `linear-gradient(to top, ${dark ? "rgba(8,0,14,0.88)" : "rgba(0,0,0,0.55)"} 0%, transparent 65%)` }} />
         <div style={{
-          position: "absolute", inset: 0,
-          background: `linear-gradient(to top, ${dark ? "rgba(8,0,14,0.88)" : "rgba(0,0,0,0.55)"} 0%, transparent 65%)`,
-        }} />
-        <div style={{
-          position: "absolute", top: 12, right: 12,
+          position: "absolute", top: 10, right: 10,
           background: p.accent + "2a", border: `1px solid ${p.accent}77`,
           borderRadius: 6, padding: "4px 10px",
           fontFamily: "'DM Mono', monospace", fontSize: 10, color: p.accent, letterSpacing: 1,
@@ -737,14 +777,14 @@ function ProjectCard({ p, dark }: { p: any; dark: boolean }) {
           GitHub
         </div>
       </div>
-      <div style={{ padding: "18px 20px" }}>
-        <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 17, fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "0 0 8px", letterSpacing: -0.3 }}>{p.title}</h3>
-        <p style={{ color: dark ? "#aaa" : "#666", fontSize: 13.5, lineHeight: 1.7, margin: "0 0 14px", fontFamily: "'DM Sans', sans-serif" }}>{p.desc}</p>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+      <div style={{ padding: "16px 18px" }}>
+        <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 16, fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "0 0 7px", letterSpacing: -0.3 }}>{p.title}</h3>
+        <p style={{ color: dark ? "#aaa" : "#666", fontSize: 13, lineHeight: 1.7, margin: "0 0 12px", fontFamily: "'DM Sans', sans-serif" }}>{p.desc}</p>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 5 }}>
           {p.tags.map((t: string) => (
             <span key={t} style={{
               background: dark ? "rgba(255,255,255,0.05)" : "rgba(0,0,0,0.05)",
-              color: dark ? "#999" : "#777", borderRadius: 4, padding: "3px 9px",
+              color: dark ? "#999" : "#777", borderRadius: 4, padding: "3px 8px",
               fontSize: 11, fontFamily: "'DM Mono', monospace",
               border: `1px solid ${dark ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.07)"}`,
             }}>{t}</span>
@@ -757,14 +797,15 @@ function ProjectCard({ p, dark }: { p: any; dark: boolean }) {
 
 /* ── Projects ── */
 function Projects({ dark }: { dark: boolean }) {
-  // ✅ FIX: use object destructure
   const { ref, inView: vis } = useInView({ threshold: 0.1 });
+  const isMobile = useIsMobile();
   return (
-    <section id="projects" style={{ padding: "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
+    <section id="projects" style={{ padding: isMobile ? "60px 1.2rem" : "80px 2rem", maxWidth: 1000, margin: "0 auto" }}>
       <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(24px)", transition: "all 0.7s" }}>
         <SectionLabel label="Projects" />
-        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 36px", letterSpacing: -0.5 }}>Projects</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 32px", letterSpacing: -0.5 }}>Projects</h2>
+        {/* Single column on mobile, auto-fit on larger screens */}
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "repeat(auto-fit, minmax(280px, 1fr))", gap: 18 }}>
           {projects.map(p => <ProjectCard key={p.title} p={p} dark={dark} />)}
         </div>
       </div>
@@ -774,8 +815,8 @@ function Projects({ dark }: { dark: boolean }) {
 
 /* ── Contact ── */
 function Contact({ dark }: { dark: boolean }) {
-  // ✅ FIX: use object destructure
   const { ref, inView: vis } = useInView({ threshold: 0.1 });
+  const isMobile = useIsMobile();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sent, setSent] = useState(false);
   const [focused, setFocused] = useState<{ name?: boolean; email?: boolean; message?: boolean }>({});
@@ -802,12 +843,14 @@ function Contact({ dark }: { dark: boolean }) {
   ];
 
   return (
-    <section id="contact" style={{ padding: "80px 2rem 100px", maxWidth: 1000, margin: "0 auto" }}>
+    <section id="contact" style={{ padding: isMobile ? "60px 1.2rem 80px" : "80px 2rem 100px", maxWidth: 1000, margin: "0 auto" }}>
       <div ref={ref} style={{ opacity: vis ? 1 : 0, transform: vis ? "none" : "translateY(24px)", transition: "all 0.7s" }}>
         <SectionLabel label="Contact" />
-        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 36px", letterSpacing: -0.5 }}>Get In Touch</h2>
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
-          <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+        <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: "clamp(1.6rem,4vw,2.2rem)", fontWeight: 700, color: dark ? "#fff" : "#0a0012", margin: "8px 0 32px", letterSpacing: -0.5 }}>Get In Touch</h2>
+
+        {/* Single column on mobile, 2 columns on desktop */}
+        <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: isMobile ? 20 : 32 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             {contactInfo.map(c => {
               const CI = c.IconComp;
               return (
@@ -815,7 +858,7 @@ function Contact({ dark }: { dark: boolean }) {
                   display: "flex", alignItems: "center", gap: 14,
                   background: dark ? "rgba(255,45,120,0.05)" : "rgba(255,45,120,0.04)",
                   border: `1px solid ${dark ? "rgba(255,45,120,0.18)" : "rgba(255,45,120,0.14)"}`,
-                  borderRadius: 10, padding: "14px 18px",
+                  borderRadius: 10, padding: "13px 16px",
                 }}>
                   <div style={{
                     width: 36, height: 36, borderRadius: 8,
@@ -824,11 +867,11 @@ function Contact({ dark }: { dark: boolean }) {
                   }}>
                     <CI size={17} color={COLORS.pink} />
                   </div>
-                  <div>
+                  <div style={{ minWidth: 0 }}>
                     <p style={{ fontFamily: "'DM Mono', monospace", fontSize: 10, color: COLORS.pink, letterSpacing: 2, margin: "0 0 2px", textTransform: "uppercase" }}>{c.label}</p>
                     {c.href
-                      ? <a href={c.href} style={{ color: dark ? "#ddd" : "#333", fontSize: 13.5, fontFamily: "'DM Sans', sans-serif", textDecoration: "none" }}>{c.val}</a>
-                      : <p style={{ color: dark ? "#ddd" : "#333", fontSize: 13.5, fontFamily: "'DM Sans', sans-serif", margin: 0 }}>{c.val}</p>}
+                      ? <a href={c.href} style={{ color: dark ? "#ddd" : "#333", fontSize: isMobile ? 12.5 : 13.5, fontFamily: "'DM Sans', sans-serif", textDecoration: "none", wordBreak: "break-all" }}>{c.val}</a>
+                      : <p style={{ color: dark ? "#ddd" : "#333", fontSize: isMobile ? 12.5 : 13.5, fontFamily: "'DM Sans', sans-serif", margin: 0 }}>{c.val}</p>}
                   </div>
                 </div>
               );
@@ -858,7 +901,7 @@ function Contact({ dark }: { dark: boolean }) {
             ))}
             <textarea
               placeholder="Your message..."
-              rows={5}
+              rows={isMobile ? 4 : 5}
               value={form.message}
               onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
               onFocus={() => setFocused(f => ({ ...f, message: true }))}
@@ -895,6 +938,14 @@ export default function Portfolio() {
     link.href = "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500&display=swap";
     document.head.appendChild(link);
 
+    // Inject responsive meta tag if missing
+    if (!document.querySelector("meta[name='viewport']")) {
+      const meta = document.createElement("meta");
+      meta.name = "viewport";
+      meta.content = "width=device-width, initial-scale=1";
+      document.head.appendChild(meta);
+    }
+
     const sections = ["home", "about", "education", "projects", "contact"];
     const obs = new IntersectionObserver(entries => {
       entries.forEach(e => {
@@ -925,13 +976,13 @@ export default function Portfolio() {
       {divider}
       <Contact dark={dark} />
       <footer style={{
-        textAlign: "center", padding: "24px 2rem",
+        textAlign: "center", padding: "24px 1.5rem",
         borderTop: `1px solid ${dark ? "rgba(255,45,120,0.1)" : "rgba(255,45,120,0.12)"}`,
         fontFamily: "'DM Mono', monospace", fontSize: 12,
         color: dark ? "#444" : "#ccc",
       }}>
         2025 Dyanne Angelica B. Tabuso
-        <span style={{ margin: "0 12px", color: COLORS.pink }}>—</span>
+        <span style={{ margin: "0 10px", color: COLORS.pink }}>—</span>
         Taguig City, Philippines
       </footer>
     </div>
